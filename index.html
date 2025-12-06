@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Table Security - Simple Security for the Holidays</title>
+    <meta name="description" content="Practical security tips to avoid phishing, fake virus warnings, and holiday scams. Simple advice you can actually use to protect yourself and family.">
+    
+    <!-- Open Graph tags for social media sharing -->
+    <meta property="og:title" content="Kitchen Table Security - Simple Security Advice You Can Trust">
+    <meta property="og:description" content="Practical security tips for families and seniors. No technical jargon, just simple advice that works.">
+    
+    <!-- Schema.org Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Kitchen Table Security",
+      "description": "Practical security tips to avoid phishing, fake virus warnings, and holiday scams. Simple advice you can actually use to protect yourself and family.",
+      "url": "https://kitchentablesecurity.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Richard Belisle",
+        "jobTitle": "Cybersecurity Professional"
+      },
+      "knowsAbout": [
+        "Cybersecurity",
+        "Phishing Prevention", 
+        "Scam Awareness",
+        "Online Safety",
+        "Digital Security for Families"
+      ]
+    }
+    </script>
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://kitchentablesecurity.com/">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --evergreen: #2D5016;
+            --cranberry: #B8405E;
+            --gold: #D4A373;
+            --pine: #3A5A40;
+            --warm-white: #FFFCF7;
+            --text-dark: #2C2416;
+            --shadow: rgba(45, 80, 22, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Large text mode */
+        body.large-text {
+            font-size: 20px;
+        }
+
+        body.large-text .intro p,
+        body.large-text .truth-card p,
+        body.large-text .myth-card p,
+        body.large-text .tip-card p {
+            font-size: 1.25rem;
+        }
+
+        body.large-text .tip-card h3 {
+            font-size: 1.75rem;
+        }
+
+        body.large-text .takeaway-list li {
+            font-size: 1.25rem;
+        }
+
+        /* Decorative holiday background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(184, 64, 94, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(58, 90, 64, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .site-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--evergreen);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--cranberry);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .holiday-ornament {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--cranberry), #9B3449);
+            border-radius: 50%;
+            position: relative;
+            margin: 20px 10px;
+            animation: sway 3s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(184, 64, 94, 0.3);
+        }
+
+        .holiday-ornament::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .holiday-ornament::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 12px;
+            background: var(--evergreen);
+        }
+
+        .holiday-ornament:nth-child(2) {
+            animation-delay: 0.5s;
+            background: linear-gradient(135deg, var(--gold), #B8935A);
+        }
+
+        .holiday-ornament:nth-child(3) {
+            animation-delay: 1s;
+            background: linear-gradient(135deg, var(--evergreen), #234012);
+        }
+
+        /* Text Size Toggle Button */
+        .text-size-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .text-size-btn {
+            background: var(--evergreen);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans 3', sans-serif;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+        }
+
+        .text-size-btn:hover {
+            background: var(--pine);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 80, 22, 0.3);
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            text-align: center;
+            margin: 25px 0 35px;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            margin: 0 8px 8px 8px;
+            font-family: 'Source Sans 3', sans-serif;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-button-red {
+            background: linear-gradient(135deg, #B8405E, #9B3449);
+        }
+
+        .nav-button-green {
+            background: linear-gradient(135deg, #3A5A40, #2D5016);
+        }
+
+        .nav-button-gold {
+            background: linear-gradient(135deg, #D4A373, #B8935A);
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Intro Section */
+        .intro {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 8px 30px var(--shadow);
+            border: 3px solid var(--evergreen);
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .intro h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            color: var(--evergreen);
+            margin-bottom: 20px;
+        }
+
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: var(--evergreen);
+            text-align: center;
+            margin: 80px 0 50px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--cranberry);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Myth Busting Section */
+        .myth-card {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF0F0 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            border-left: 6px solid var(--cranberry);
+            box-shadow: 0 6px 25px rgba(184, 64, 94, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .myth-card::before {
+            content: '✗';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(184, 64, 94, 0.1);
+            font-weight: bold;
+        }
+
+        .myth-label {
+            display: inline-block;
+            background: var(--cranberry);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .myth-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--cranberry);
+            margin-bottom: 15px;
+        }
+
+        .truth-card {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F4 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 20px 0 0;
+            border-left: 6px solid var(--evergreen);
+            box-shadow: 0 6px 25px rgba(45, 80, 22, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .truth-card::before {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(45, 80, 22, 0.1);
+            font-weight: bold;
+        }
+
+        .truth-label {
+            display: inline-block;
+            background: var(--evergreen);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .truth-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .truth-card p, .myth-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        /* Holiday Tips Grid */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .tip-card {
+            background: var(--warm-white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 6px 25px var(--shadow);
+            border-top: 5px solid var(--pine);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .tip-card:nth-child(1) { animation-delay: 0.1s; }
+        .tip-card:nth-child(2) { animation-delay: 0.2s; }
+        .tip-card:nth-child(3) { animation-delay: 0.3s; }
+        .tip-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(45, 80, 22, 0.2);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .tip-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .tip-highlight {
+            background: rgba(212, 163, 115, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 3px solid var(--gold);
+            font-weight: 600;
+        }
+
+        /* Key Takeaways */
+        .key-takeaways {
+            background: linear-gradient(135deg, var(--evergreen), var(--pine));
+            color: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 10px 40px rgba(45, 80, 22, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .key-takeaways h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .takeaway-list {
+            list-style: none;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .takeaway-list li {
+            font-size: 1.15rem;
+            padding: 15px 0 15px 50px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .takeaway-list li::before {
+            content: '🎄';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Video Placeholder */
+        .video-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 50px;
+            background: var(--warm-white);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .video-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            color: var(--evergreen);
+            margin-bottom: 20px;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            border-radius: 12px;
+            padding: 80px 40px;
+            margin: 30px 0;
+            border: 3px dashed var(--gold);
+        }
+
+        .video-placeholder p {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+            border-top: 2px solid var(--gold);
+        }
+
+        footer p {
+            font-size: 1.05rem;
+            color: var(--pine);
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--cranberry);
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2.5rem;
+            }
+
+            .intro, .key-takeaways {
+                padding: 30px;
+            }
+
+            .myth-card, .truth-card {
+                padding: 30px;
+            }
+
+            .section-header {
+                font-size: 2rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile-friendly navigation buttons */
+            .nav-buttons {
+                margin: 20px 0 30px;
+            }
+
+            .nav-button {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 0 10px 0 !important;
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+
+            .text-size-btn {
+                width: 100%;
+                max-width: 100%;
+                font-size: 1.1rem;
+                padding: 14px 20px;
+            }
+        }
+
+        /* Contact Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--warm-white);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2rem;
+            color: var(--pine);
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+            padding: 5px 10px;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--cranberry);
+        }
+
+        .modal h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--evergreen);
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--pine);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--evergreen);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            background: var(--evergreen);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans 3', sans-serif;
+            width: 100%;
+        }
+
+        .form-submit:hover {
+            background: var(--pine);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+        }
+
+        .form-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="site-title">Kitchen Table Security</h1>
+            <p class="tagline">Simple Security Advice You Can Trust</p>
+            <div>
+                <span class="holiday-ornament"></span>
+                <span class="holiday-ornament"></span>
+                <span class="holiday-ornament"></span>
+            </div>
+        </header>
+
+        <!-- Text Size Toggle Button -->
+        <div class="text-size-toggle">
+            <button id="textSizeToggle" class="text-size-btn" onclick="toggleTextSize()">
+                🔍 Make Text Bigger
+            </button>
+        </div>
+
+        <!-- Navigation Links to Articles -->
+        <div class="nav-buttons">
+            <a href="if-youve-been-scammed-holiday.html" class="nav-button nav-button-red">
+                Been Scammed? Get Help
+            </a>
+            
+            <a href="keeping-kids-safe-holiday.html" class="nav-button nav-button-green">
+                Keeping Kids Safe Online
+            </a>
+            
+            <a href="#myths-section" class="nav-button nav-button-green">
+                Security Myths
+            </a>
+            
+            <button onclick="window.print()" class="nav-button nav-button-gold">
+                Print This Guide
+            </button>
+        </div>
+
+        <section class="intro">
+            <h2>Stay Safe This Holiday Season</h2>
+            <p>The holidays are a wonderful time for connecting with family, shopping for gifts, and celebrating together. But scammers know this too, and they work overtime like elves during the holiday season—except instead of making toys, they're crafting convincing scams.</p>
+            <p>This guide shares straightforward, practical advice to help you and your family stay secure online. No technical jargon, no complicated steps—just common sense security that works.</p>
+            <p><strong>Remember: If something feels off, it probably is. Trust your instincts.</strong></p>
+        </section>
+
+        <h2 class="section-header" id="myths-section">Security Myth We Need to Bust</h2>
+
+        <div class="myth-card">
+            <span class="myth-label">Myth</span>
+            <h3>"Never write down your passwords"</h3>
+            <p>For decades, we've been told to never write down our passwords. This advice made sense when the biggest threat was someone looking over your shoulder or finding a sticky note on your monitor.</p>
+            <p>But today? The real danger isn't your neighbor finding your password notebook—it's hackers halfway around the world trying millions of password combinations every second.</p>
+            <p><strong>The real problem:</strong> Keeping passwords in risky places—like sticky notes on your monitor, written inside laptop bags, or stored with your computer when traveling. If your laptop gets stolen, having your passwords right there with it can turn a bad day into a disaster.</p>
+        </div>
+
+        <div class="truth-card">
+            <span class="truth-label">The Truth</span>
+            <h3>Writing down passwords is actually smart</h3>
+            <p>Here's what security experts now recommend: <strong>Write down your passwords in a notebook that you keep at home, in a safe place.</strong></p>
+
+            <p><strong>Why this works:</strong> The biggest risk to your online accounts isn't someone breaking into your home—it's using weak, easy-to-guess passwords or using the same password everywhere. A written list lets you:</p>
+            <p>• Create strong, unique passwords for every account<br>
+            • Never forget or have to reset your passwords<br>
+            • Keep them safe from online hackers who can't break into your physical home</p>
+
+            <p style="margin-top: 20px;"><strong>Think of your password list like cash:</strong> Depending on your living situation, you might keep some cash on your nightstand, in a drawer, or somewhere more hidden. Same principle applies to your password notebook—assess your household and store it accordingly. Living alone? A desk drawer might be fine. Have frequent visitors or roommates? Consider somewhere more secure.</p>
+
+            <p style="margin-top: 20px;"><strong>Storage options:</strong></p>
+            <p>• <strong>Fireproof safe or lockbox:</strong> The same place you'd store birth certificates and insurance papers. Protects from both fire and prying eyes.<br>
+            • <strong>Secure drawer or cabinet:</strong> Works well if you live alone or with trusted family.<br>
+            • <strong>Keep it separate from your devices:</strong> Never store it with your laptop or in your laptop bag.</p>
+
+            <p style="margin-top: 20px;"><strong>Need passwords on the go?</strong> If you travel or need access away from home, consider a password manager app like Bitwarden (free) or 1Password. These apps store your passwords securely and sync across your devices. They're like a digital safe that goes with you.</p>
+
+            <p style="margin-top: 20px;"><strong>Planning ahead:</strong> Even if you use a password manager, keeping a written backup has an additional benefit—in the event of an emergency or if something happens to you, your loved ones can access your digital life and accounts if you wish them to. It's part of planning ahead, just like other important documents.</p>
+
+            <div class="tip-highlight">
+                💡 Think of it this way: A hacker in another country can't reach into your home to steal your notebook, but they can try to break into your online accounts 24/7.
+            </div>
+        </div>
+
+        <!-- Snowman button to more myths -->
+        <div style="text-align: center; margin: 60px 0 80px;">
+            <a href="more-myths.html" style="text-decoration: none; display: inline-block;">
+                <div style="position: relative; display: inline-block; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <!-- Snowman -->
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem; line-height: 1; margin-bottom: -10px;">⛄</div>
+                        <div style="background: var(--evergreen); color: white; padding: 15px 35px; border-radius: 50px; font-family: 'Crimson Pro', serif; font-size: 1.4rem; font-weight: 600; box-shadow: 0 6px 20px rgba(45, 80, 22, 0.3); margin-top: 10px;">
+                            Explore More Myths
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-header">Holiday Security Tips</h2>
+
+        <div class="tips-grid">
+            <div class="tip-card">
+                <span class="tip-icon">🎣</span>
+                <h3>Recognize Scam Messages (Texts, Emails, Calls)</h3>
+                <p>Scammers contact you pretending to be companies you trust—Amazon, your bank, Apple, Microsoft, even the police or sheriff's department. During the holidays, these scams spike dramatically.</p>
+                <p><strong>Common examples:</strong> "Your package can't be delivered," "Suspicious activity on your account," "Your Netflix/Amazon Prime subscription is expiring," "Your computer has a virus—call this number," "This is the Sheriff's Office—you missed jury duty," "This is Apple Support about your iCloud."</p>
+                <p><strong>Warning signs:</strong> Urgency, threats, unexpected contact, or pressure to act immediately.</p>
+                <div class="tip-highlight">
+                    <strong>What to do:</strong><br>
+                    ✓ Don't click links in unexpected messages<br>
+                    ✓ Hang up on threatening calls immediately<br>
+                    ✓ Look up the company's real number yourself<br>
+                    ✓ Remember: Real companies and police never threaten you or demand immediate payment
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">💰</span>
+                <h3>The Golden Rule for Money</h3>
+                <p>If an email, text, or phone call involves your money, credit card, or bank account—STOP.</p>
+                <p><strong>Don't click any links or call any numbers in the message.</strong> Instead:</p>
+                <div class="tip-highlight">
+                    1. Open a NEW browser window<br>
+                    2. Type the company's website address yourself<br>
+                    3. Log into your account directly to see if the alert is real<br>
+                    4. Or look up their official phone number and call them yourself<br><br>
+                    <strong>This one simple habit stops most financial scams cold.</strong>
+                </div>
+                <p style="margin-top: 15px;"><strong>Remember:</strong> Legitimate companies never demand immediate action. They give you time to verify through official channels.</p>
+                <p style="margin-top: 15px;"><strong>CRITICAL WARNING:</strong> No legitimate company, government agency, or tech support will EVER ask you to pay with gift cards (iTunes, Amazon, Google Play, etc.) or wire money via Western Union or MoneyGram. If someone asks for payment this way—even if they sound official—it's 100% a scam. Hang up immediately.</p>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">🎁</span>
+                <h3>Shopping Safely Online</h3>
+                <p>Online shopping is convenient, but scammers create fake shopping sites that look real or advertise items they'll never deliver.</p>
+                <p><strong>Shop smart:</strong></p>
+                <div class="tip-highlight">
+                    ✓ Stick to well-known retailers<br>
+                    ✓ Use credit cards (better fraud protection than debit)<br>
+                    ✓ Be skeptical of deals that seem too good to be true<br>
+                    ✓ Research unfamiliar websites before buying<br>
+                    ✓ Check reviews from multiple sources
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">🔐</span>
+                <h3>Use Two-Factor Authentication</h3>
+                <p>Two-factor authentication (2FA) adds an extra layer of security. Even if someone steals your password, they can't get in without the second factor—usually a code sent to your phone.</p>
+                <p><strong>Enable it for:</strong> Email, banking, shopping accounts, social media.</p>
+                <div class="tip-highlight">
+                    💡 Yes, it's one extra step, but it's like having a deadbolt on top of your regular lock—well worth the small inconvenience.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">🔄</span>
+                <h3>Keep Software Updated</h3>
+                <p>Those annoying update notifications? They're actually important. Software updates fix security holes that hackers exploit.</p>
+                <p><strong>What to update:</strong> Your phone, computer, web browser, and apps—especially banking and shopping apps.</p>
+                <div class="tip-highlight">
+                    💡 Turn on automatic updates when possible. Let your devices update themselves while you sleep—it's the easiest security step you can take.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">⚠️</span>
+                <h3>Fake Virus Warnings & Pop-Ups</h3>
+                <p>You're browsing the web when suddenly: loud alarms, flashing warnings, "YOUR COMPUTER IS INFECTED!" with a phone number to call "Microsoft Support" or "Apple Security."</p>
+                <p><strong>This is a scam.</strong> These pop-ups are designed to scare you into calling scammers who will then:</p>
+                <p>• Ask for remote access to your computer<br>
+                • "Find" fake problems and charge you to fix them<br>
+                • Steal your personal information and passwords<br>
+                • Install actual malware on your computer</p>
+                <div class="tip-highlight">
+                    <strong>What to do:</strong><br>
+                    ✓ Close the browser window (don't click anything on the pop-up)<br>
+                    ✓ On Windows: Press Alt+F4 to close the window<br>
+                    ✓ On Mac: Press Command+Q to quit the browser<br>
+                    ✓ Never call phone numbers from pop-ups<br>
+                    ✓ Real antivirus software doesn't use scare tactics<br><br>
+                    💡 If you can't close the pop-up, restart your computer. Your computer is fine—the pop-up is just a scary webpage.
+                </div>
+            </div>
+
+            <div class="tip-card" style="grid-column: 1 / -1;">
+                <span class="tip-icon">📋</span>
+                <h3>The Copy-Paste Scam</h3>
+                <p>This is one of the sneakiest scams: A pop-up, ad, or scammer on the phone (often pretending to be tech support) tells you to fix a problem by copying and pasting commands into your computer.</p>
+                <p><strong>Here's the trick:</strong> They tell you to copy innocent-looking text or press Windows+R and paste. But hidden code on their website secretly changes what's on your clipboard. When you paste, you're actually running dangerous commands that give them control of your computer.</p>
+                <p><strong>Common scenarios:</strong><br>
+                • A pop-up says "Press Windows+R, paste this, and hit Enter to fix the error"<br>
+                • "Copy this code into Command Prompt to check your system"<br>
+                • "Paste this into PowerShell to remove the virus"</p>
+                <div class="tip-highlight">
+                    <strong>Golden rule:</strong><br>
+                    ✓ NEVER copy and paste commands from websites, pop-ups, or strangers<br>
+                    ✓ NEVER follow instructions to open "Run" (Windows+R), "Command Prompt," or "PowerShell" from someone who contacted you<br>
+                    ✓ Real tech support doesn't ask you to run commands<br>
+                    ✓ If someone says "just paste this," it's a scam<br><br>
+                    💡 When in doubt: hang up, close the browser, and call a trusted family member or local tech person.
+                </div>
+            </div>
+        </div>
+
+        <section class="key-takeaways">
+            <h2>Simple Rules to Remember</h2>
+            <ul class="takeaway-list">
+                <li><strong>Writing down passwords at home is smart.</strong> It's the online criminals you need to worry about, not the ones in your house.</li>
+                <li><strong>Never click links in unexpected messages.</strong> If it involves money, open a new browser and go to the website yourself.</li>
+                <li><strong>Scammers create urgency.</strong> Real companies give you time to think. Scammers pressure you to act NOW.</li>
+                <li><strong>Use strong, unique passwords for important accounts.</strong> Write them in your home notebook.</li>
+                <li><strong>Trust your instincts.</strong> If something feels wrong, stop and verify through official channels.</li>
+                <li><strong>It's always okay to hang up, delete, or ignore.</strong> Don't let anyone pressure you into quick decisions.</li>
+            </ul>
+        </section>
+
+        <section class="video-section">
+            <h2>Video Guides Coming Soon</h2>
+            <p>We're creating helpful video tutorials to walk you through these concepts step-by-step. Check back soon!</p>
+            <div class="video-placeholder">
+                <p>🎥 Video Content Placeholder</p>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <p>© 2025 Kitchen Table Security</p>
+            <p>Security advice you can understand and actually use.</p>
+            <p class="footer-tagline">Stay safe, stay informed, and enjoy the holidays.</p>
+            <p style="margin-top: 30px; font-size: 1.05rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                We're a non-denominational organization here to help everyone stay secure online—regardless of your faith, beliefs, or lack thereof. Security is for everyone.
+            </p>
+            <div style="font-size: 2rem; margin-top: 20px; letter-spacing: 10px;">
+                🎄 ✡️ ☪️ 🕉️ ☸️ ✝️ 🕎 ⛤ 🔬 ⚛️ 😈 🎅
+            </div>
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--gold); max-width: 600px; margin-left: auto; margin-right: auto;">
+                <p style="font-size: 0.95rem; color: var(--pine); font-style: italic;">
+                    <strong>About the Author:</strong> Richard Belisle brings over 20 years of IT and IT Security experience to Kitchen Table Security. He's passionate about making security accessible to everyone—because staying safe online shouldn't require a computer science degree.
+                </p>
+                <p style="font-size: 0.9rem; color: var(--pine); margin-top: 15px; text-align: center;">
+                    <button onclick="document.getElementById('contactModal').style.display='flex'" style="background: var(--evergreen); color: white; padding: 12px 30px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-family: 'Source Sans 3', sans-serif;">
+                        Contact Richard
+                    </button>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="document.getElementById('contactModal').style.display='none'">&times;</button>
+            <h3>Get in Touch</h3>
+            <p>Have questions or feedback? Send Richard a message.</p>
+            <form id="contactForm" onsubmit="return handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <!-- Honeypot field - hidden from humans, bots will fill it -->
+                <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+                    <label for="website">Website (leave blank)</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <!-- Hidden timestamp for time-based validation -->
+                <input type="hidden" id="formStartTime" name="formStartTime" value="">
+
+                <!-- CSRF token -->
+                <input type="hidden" id="csrfToken" name="csrfToken" value="">
+
+                <button type="submit" class="form-submit" id="submitBtn">Send Message</button>
+                <div id="formMessage" class="form-message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Text Size Toggle Function
+        function toggleTextSize() {
+            const body = document.body;
+            const button = document.getElementById('textSizeToggle');
+            
+            if (body.classList.contains('large-text')) {
+                body.classList.remove('large-text');
+                button.textContent = '🔍 Make Text Bigger';
+                localStorage.setItem('textSize', 'normal');
+            } else {
+                body.classList.add('large-text');
+                button.textContent = '🔍 Make Text Normal';
+                localStorage.setItem('textSize', 'large');
+            }
+        }
+
+        // Remember user's text size preference
+        window.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('textSize') === 'large') {
+                document.body.classList.add('large-text');
+                document.getElementById('textSizeToggle').textContent = '🔍 Make Text Normal';
+            }
+        });
+
+        // Generate CSRF token and set form start time when modal opens
+        document.querySelector('button[onclick*="contactModal"]').addEventListener('click', function() {
+            document.getElementById('formStartTime').value = Date.now();
+
+            // Generate CSRF token
+            fetch('contact.php?action=get_token')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.token) {
+                        document.getElementById('csrfToken').value = data.token;
+                    }
+                });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+
+        // Handle form submission
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Get form data
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('contact.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    formMessage.className = 'form-message success';
+                    formMessage.textContent = 'Thank you! Your message has been sent.';
+                    formMessage.style.display = 'block';
+                    form.reset();
+
+                    // Close modal after 2 seconds
+                    setTimeout(() => {
+                        document.getElementById('contactModal').style.display = 'none';
+                        formMessage.style.display = 'none';
+                    }, 2000);
+                } else {
+                    throw new Error(result.message || 'Something went wrong');
+                }
+            } catch (error) {
+                formMessage.className = 'form-message error';
+                formMessage.textContent = error.message || 'Failed to send message. Please try again.';
+                formMessage.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }
+
+            return false;
+        }
+    </script>
+</body>
+</html>

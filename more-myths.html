@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Security Myths - Kitchen Table Security</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --evergreen: #2D5016;
+            --cranberry: #B8405E;
+            --gold: #D4A373;
+            --pine: #3A5A40;
+            --warm-white: #FFFCF7;
+            --text-dark: #2C2416;
+            --shadow: rgba(45, 80, 22, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Large text mode */
+        body.large-text {
+            font-size: 20px;
+        }
+
+        body.large-text .page-intro p,
+        body.large-text .truth-card p,
+        body.large-text .myth-card p {
+            font-size: 1.25rem;
+        }
+
+        body.large-text .truth-card h3,
+        body.large-text .myth-card h3 {
+            font-size: 1.9rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(184, 64, 94, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(58, 90, 64, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .site-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--evergreen);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--pine);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cranberry);
+        }
+
+        /* Text Size Toggle Button */
+        .text-size-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .text-size-btn {
+            background: var(--evergreen);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans 3', sans-serif;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+        }
+
+        .text-size-btn:hover {
+            background: var(--pine);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 80, 22, 0.3);
+        }
+
+        .page-intro {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 8px 30px var(--shadow);
+            border: 3px solid var(--evergreen);
+            text-align: center;
+        }
+
+        .page-intro p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .myth-card {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF0F0 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px 0;
+            border-left: 6px solid var(--cranberry);
+            box-shadow: 0 6px 25px rgba(184, 64, 94, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .myth-card::before {
+            content: '✗';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(184, 64, 94, 0.1);
+            font-weight: bold;
+        }
+
+        .myth-label {
+            display: inline-block;
+            background: var(--cranberry);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .myth-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--cranberry);
+            margin-bottom: 15px;
+        }
+
+        .truth-card {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F4 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 20px 0 0;
+            border-left: 6px solid var(--evergreen);
+            box-shadow: 0 6px 25px rgba(45, 80, 22, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .truth-card::before {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(45, 80, 22, 0.1);
+            font-weight: bold;
+        }
+
+        .truth-label {
+            display: inline-block;
+            background: var(--evergreen);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .truth-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .truth-card p, .myth-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .tip-highlight {
+            background: rgba(212, 163, 115, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 3px solid var(--gold);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+            border-top: 2px solid var(--gold);
+        }
+
+        footer p {
+            font-size: 1.05rem;
+            color: var(--pine);
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2rem;
+            }
+
+            .myth-card, .truth-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Back to Main Page</a>
+            <h1 class="site-title">More Security Myths</h1>
+        </header>
+
+        <!-- Text Size Toggle Button -->
+        <div class="text-size-toggle">
+            <button id="textSizeToggle" class="text-size-btn" onclick="toggleTextSize()">
+                🔍 Make Text Bigger
+            </button>
+        </div>
+
+        <div class="page-intro">
+            <p>Let's debunk some more common security myths with practical, real-world advice. The truth might surprise you!</p>
+        </div>
+
+        <!-- Myth 1: Public WiFi -->
+        <div class="myth-card">
+            <span class="myth-label">Myth</span>
+            <h3>"Never connect to public WiFi—hackers will steal everything"</h3>
+            <p>This advice was absolutely true 15 years ago when most websites used unencrypted connections. But technology has advanced significantly since then.</p>
+            <p>The dramatic warnings about public WiFi come from an era before websites encrypted your data. Today's internet is much safer.</p>
+        </div>
+
+        <div class="truth-card">
+            <span class="truth-label">The Truth</span>
+            <h3>Public WiFi is much safer now, with some sensible precautions</h3>
+            <p><strong>Why it's safer today:</strong></p>
+            <p>• Most websites use HTTPS encryption (the padlock in your browser)—this means your data is scrambled between you and the website, even on public WiFi<br>
+            • Modern browsers warn you loudly about insecure connections<br>
+            • Your banking app has its own built-in encryption<br>
+            • Email and shopping sites encrypt your login automatically</p>
+
+            <p style="margin-top: 20px;"><strong>Practical advice for public WiFi:</strong></p>
+
+            <div class="tip-highlight">
+                <strong>DO:</strong><br>
+                ✓ Check for the padlock icon before entering passwords<br>
+                ✓ Use public WiFi for general browsing, email, shopping<br>
+                ✓ Keep your device and apps updated<br>
+                ✓ Forget the network after you're done<br><br>
+
+                <strong>DON'T:</strong><br>
+                ✗ Install certificates or software that pop-ups suggest (this is the real danger!)<br>
+                ✗ Click "yes" to security warnings without reading them<br>
+                ✗ Connect to networks with suspicious names like "FREE_WIFI_CLICK_HERE"<br>
+                ✗ Accept network connection requests from strangers
+            </div>
+
+            <p style="margin-top: 20px;"><strong>About banking on public WiFi:</strong> The encryption is strong enough that it's technically safe. But if you're uncomfortable, just wait until you're home or use your phone's cellular data instead. Your comfort level matters!</p>
+
+            <p style="margin-top: 20px;"><strong>The real risk—fake WiFi networks:</strong> The biggest danger is connecting to a fake WiFi network (sometimes called an "evil twin") that pretends to be legitimate. Someone sets up a network called "Starbucks_WiFi" that isn't actually Starbucks.</p>
+
+            <p style="margin-top: 20px;"><strong>What happens if you connect to a fake network:</strong> The attacker can see what websites you visit and try to trick you with fake login pages. For example, they might show you a fake "sign in to continue" page that looks like Facebook or Gmail but is actually stealing your password. This is why you should:</p>
+            <p>• Always verify the network name with staff<br>
+            • Be suspicious of multiple networks with similar names<br>
+            • Never enter passwords on pages that appear unexpectedly<br>
+            • Check that the padlock icon is there before logging into anything</p>
+        </div>
+
+        <!-- Myth 2: USB Charging -->
+        <div class="myth-card">
+            <span class="myth-label">Myth</span>
+            <h3>"Never use public USB charging stations—they'll hack your phone"</h3>
+            <p>This fear comes from something called "juice jacking," where modified USB ports could theoretically steal data while charging. Security researchers demonstrated this years ago, and the media ran with scary headlines.</p>
+            <p>You might have heard you need special "charge-only" cables or should never charge your phone at airports. But how real is this threat?</p>
+        </div>
+
+        <div class="truth-card">
+            <span class="truth-label">The Truth</span>
+            <h3>Public charging is safe for almost everyone</h3>
+            <p><strong>The reality check:</strong> There has never been a documented real-world case of "juice jacking" happening to a real person. Not one. This is a theoretical attack that works in security labs but isn't happening to regular people at airports.</p>
+
+            <p style="margin-top: 20px;"><strong>Why it's not happening:</strong></p>
+            <p>• It's extremely difficult and expensive to set up<br>
+            • Modern phones ask permission before allowing data transfer<br>
+            • The payoff is too low for the effort required<br>
+            • It's much easier for criminals to just use phishing emails</p>
+
+            <p style="margin-top: 20px;"><strong>Who should actually worry about this:</strong></p>
+            <p>If you're a journalist covering sensitive topics, a government official, a CEO with trade secrets, or someone who genuinely has people trying to spy on you—then yes, be cautious. Bring your own charger and wall adapter.</p>
+
+            <p style="margin-top: 20px;"><strong>For everyone else (99%+ of people):</strong> Use public charging stations without worry. Your holiday photos and emails aren't valuable enough to justify the enormous effort it would take to hack a public charging port.</p>
+
+            <div class="tip-highlight">
+                <strong>Consider the real risk:</strong> A dead phone is a much bigger problem for most people than the theoretical risk of a hacked charging station.<br><br>
+
+                A dead phone means:<br>
+                • Can't call for help in an emergency<br>
+                • Can't get directions or find your gate<br>
+                • Can't contact family to pick you up<br>
+                • Can't access boarding passes or tickets<br>
+                • Can't call a ride home<br><br>
+
+                This is a real, everyday risk. Juice jacking is not.<br><br>
+
+                <strong>If you're still concerned, simple precautions:</strong><br>
+                • Bring a portable battery pack (solves both problems!)<br>
+                • Use a regular wall outlet with your own charger when available<br>
+                • Don't tap "Trust This Computer" if your phone asks while charging<br>
+                • Keep your phone locked while charging
+            </div>
+
+            <p style="margin-top: 20px;"><strong>Bottom line:</strong> You're more likely to leave your phone behind at the charging station than to have it hacked through the USB port. Focus on the real risks—like a dead battery when you need it most.</p>
+        </div>
+
+        <!-- Myth 3: VPN -->
+        <div class="myth-card">
+            <span class="myth-label">Myth</span>
+            <h3>"You must always use a VPN for security"</h3>
+            <p>You may have heard about a VPN—which stands for Virtual Private Network. It's software that creates a secure, encrypted connection between your device and a server somewhere else on the internet. Think of it like a private tunnel for your internet traffic.</p>
+            <p>VPN marketing has convinced many people that they're unsafe without a VPN running 24/7. Ads make it sound like hackers are waiting to steal your data the moment you go online. While VPNs have their uses, they're not the security silver bullet they're marketed to be.</p>
+        </div>
+
+        <div class="truth-card">
+            <span class="truth-label">The Truth</span>
+            <h3>VPNs are helpful in specific situations, not required always</h3>
+            <p><strong>First, what does a VPN actually do?</strong></p>
+            <p>A VPN hides your internet address (IP address) and encrypts your internet traffic between your device and the VPN company's server. After that, your traffic goes out to the internet normally. So you're basically shifting who can see your activity from your internet provider to the VPN company.</p>
+
+            <p style="margin-top: 20px;"><strong>When VPNs are actually useful:</strong></p>
+            <p>• Accessing content restricted in your region (like streaming services that aren't available where you live)<br>
+            • Preventing your internet provider from seeing which websites you visit<br>
+            • Adding privacy when you specifically want it</p>
+
+            <p style="margin-top: 20px;"><strong>What VPNs DON'T do:</strong></p>
+            <p>• Protect you from phishing emails or scam websites<br>
+            • Stop viruses or malware from infecting your device<br>
+            • Make you anonymous online (the VPN company can still see everything)<br>
+            • Protect your data on public WiFi any better than HTTPS already does</p>
+
+            <p style="margin-top: 20px;"><strong>The public WiFi marketing trick:</strong> VPN companies love to say you need a VPN on public WiFi. But think about it—you have to connect to the WiFi first and usually log in through the coffee shop's webpage BEFORE you can even start your VPN. So what's the VPN really protecting during that time? Nothing.</p>
+
+            <p style="margin-top: 20px;">Plus, most websites already encrypt your data with HTTPS (that padlock icon in your browser). This encryption works whether you use a VPN or not. The VPN just adds another layer that doesn't help much for regular browsing.</p>
+
+            <p style="margin-top: 20px;"><strong>The reality:</strong> For most people browsing at home, you don't need a VPN. Your connection to secure websites (those with the padlock) is already encrypted. Focus on strong passwords, two-factor authentication, and recognizing scams instead—these protect you far more than a VPN ever will.</p>
+
+            <div class="tip-highlight">
+                💡 Save your money unless you have a specific reason to use one (like accessing region-locked content). And never use free VPNs—they make money by collecting and selling your browsing data, which defeats the entire purpose of privacy.
+            </div>
+        </div>
+
+        <footer>
+            <p><a href="index.html" style="color: var(--evergreen); text-decoration: none; font-weight: 600;">← Return to Main Page</a></p>
+            <p style="margin-top: 30px;">© 2025 Kitchen Table Security</p>
+            <p>Practical security advice without the fear-mongering.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Text Size Toggle Function
+        function toggleTextSize() {
+            const body = document.body;
+            const button = document.getElementById('textSizeToggle');
+            
+            if (body.classList.contains('large-text')) {
+                body.classList.remove('large-text');
+                button.textContent = '🔍 Make Text Bigger';
+                localStorage.setItem('textSize', 'normal');
+            } else {
+                body.classList.add('large-text');
+                button.textContent = '🔍 Make Text Normal';
+                localStorage.setItem('textSize', 'large');
+            }
+        }
+
+        // Remember user's text size preference and apply it on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('textSize') === 'large') {
+                document.body.classList.add('large-text');
+                const button = document.getElementById('textSizeToggle');
+                if (button) {
+                    button.textContent = '🔍 Make Text Normal';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

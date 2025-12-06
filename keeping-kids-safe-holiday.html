@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keeping Kids Safe Online - Gaming & Social Media | Kitchen Table Security</title>
+    <meta name="description" content="Practical advice for parents and grandparents on keeping kids safe while gaming and socializing online. Real talk from a parent who's been there.">
+    
+    <meta property="og:title" content="Keeping Kids Safe Online - Gaming & Social Media">
+    <meta property="og:description" content="Gaming safety, online predators, and scams targeting kids. Simple advice for parents and grandparents.">
+    
+    <link rel="canonical" href="https://kitchentablesecurity.com/keeping-kids-safe.html">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --evergreen: #2D5016;
+            --cranberry: #B8405E;
+            --gold: #D4A373;
+            --pine: #3A5A40;
+            --warm-white: #FFFCF7;
+            --text-dark: #2C2416;
+            --shadow: rgba(45, 80, 22, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Large text mode */
+        body.large-text {
+            font-size: 20px;
+        }
+
+        body.large-text .intro p,
+        body.large-text .truth-card p,
+        body.large-text .myth-card p,
+        body.large-text .tip-card p {
+            font-size: 1.25rem;
+        }
+
+        body.large-text .tip-card h3 {
+            font-size: 1.75rem;
+        }
+
+        body.large-text .takeaway-list li {
+            font-size: 1.25rem;
+        }
+
+        /* Decorative holiday background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(184, 64, 94, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(58, 90, 64, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .site-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--cranberry);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--evergreen);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--pine);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cranberry);
+        }
+
+        .holiday-ornament {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--cranberry), #9B3449);
+            border-radius: 50%;
+            position: relative;
+            margin: 20px 10px;
+            animation: sway 3s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(184, 64, 94, 0.3);
+        }
+
+        .holiday-ornament::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .holiday-ornament::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 12px;
+            background: var(--evergreen);
+        }
+
+        .holiday-ornament:nth-child(2) {
+            animation-delay: 0.5s;
+            background: linear-gradient(135deg, var(--gold), #B8935A);
+        }
+
+        .holiday-ornament:nth-child(3) {
+            animation-delay: 1s;
+            background: linear-gradient(135deg, var(--evergreen), #234012);
+        }
+
+        /* Text Size Toggle Button */
+        .text-size-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .text-size-btn {
+            background: var(--evergreen);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans 3', sans-serif;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+        }
+
+        .text-size-btn:hover {
+            background: var(--pine);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 80, 22, 0.3);
+        }
+
+        /* Intro Section */
+        .intro {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 8px 30px var(--shadow);
+            border: 3px solid var(--cranberry);
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .intro h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            color: var(--cranberry);
+            margin-bottom: 20px;
+        }
+
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: var(--evergreen);
+            text-align: center;
+            margin: 80px 0 50px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--cranberry);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Personal Story Box */
+        .story-card {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFF8F0 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            border-left: 6px solid var(--gold);
+            box-shadow: 0 6px 25px rgba(212, 163, 115, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            font-style: italic;
+        }
+
+        .story-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        /* Warning/Important Boxes */
+        .warning-card {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FCE4EC 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            border-left: 6px solid var(--cranberry);
+            box-shadow: 0 6px 25px rgba(184, 64, 94, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .warning-label {
+            display: inline-block;
+            background: var(--cranberry);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--cranberry);
+            margin-bottom: 15px;
+        }
+
+        .warning-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .warning-card ol {
+            margin: 15px 0 15px 25px;
+        }
+
+        .warning-card li {
+            font-size: 1.05rem;
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        /* Truth/Green Boxes */
+        .truth-card {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F4 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            border-left: 6px solid var(--evergreen);
+            box-shadow: 0 6px 25px rgba(45, 80, 22, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+        }
+
+        .truth-label {
+            display: inline-block;
+            background: var(--evergreen);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .truth-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .truth-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .truth-card ul {
+            margin: 15px 0 15px 25px;
+        }
+
+        .truth-card li {
+            font-size: 1.05rem;
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        /* Tips Grid */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .tip-card {
+            background: var(--warm-white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 6px 25px var(--shadow);
+            border-top: 5px solid var(--pine);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .tip-card:nth-child(1) { animation-delay: 0.1s; }
+        .tip-card:nth-child(2) { animation-delay: 0.2s; }
+        .tip-card:nth-child(3) { animation-delay: 0.3s; }
+        .tip-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(45, 80, 22, 0.2);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .tip-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .tip-card ul {
+            margin: 15px 0 15px 25px;
+        }
+
+        .tip-card li {
+            font-size: 1.05rem;
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .tip-highlight {
+            background: rgba(212, 163, 115, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 3px solid var(--gold);
+            font-weight: 600;
+        }
+
+        /* Key Takeaways */
+        .key-takeaways {
+            background: linear-gradient(135deg, var(--evergreen), var(--pine));
+            color: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 10px 40px rgba(45, 80, 22, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .key-takeaways h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .takeaway-list {
+            list-style: none;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .takeaway-list li {
+            font-size: 1.15rem;
+            padding: 15px 0 15px 50px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .takeaway-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .takeaway-list a {
+            color: white;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .resource-card h3 {
+            color: var(--pine);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .resource-card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .resource-card a {
+            color: var(--pine);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--pine);
+        }
+
+        .resource-card a:hover {
+            color: var(--cranberry);
+            border-color: var(--cranberry);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+            border-top: 2px solid var(--gold);
+        }
+
+        footer p {
+            font-size: 1.05rem;
+            color: var(--pine);
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--cranberry);
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2.5rem;
+            }
+
+            .intro, .key-takeaways {
+                padding: 30px;
+            }
+
+            .story-card, .warning-card, .truth-card {
+                padding: 30px;
+            }
+
+            .section-header {
+                font-size: 2rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile-friendly buttons */
+            .text-size-btn {
+                width: 100%;
+                max-width: 100%;
+                font-size: 1.1rem;
+                padding: 14px 20px;
+            }
+
+            nav > div {
+                flex-direction: column;
+            }
+
+            nav a, nav button {
+                width: 100%;
+                margin: 0 0 10px 0 !important;
+                padding: 14px 20px !important;
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Back to Main Page</a>
+            <h1 class="site-title">Keeping Kids Safe Online</h1>
+            <p class="tagline">Gaming, Social Media & Internet Safety for Parents</p>
+            <div>
+                <span class="holiday-ornament"></span>
+                <span class="holiday-ornament"></span>
+                <span class="holiday-ornament"></span>
+            </div>
+        </header>
+
+        <!-- Text Size Toggle Button -->
+        <div class="text-size-toggle">
+            <button id="textSizeToggle" class="text-size-btn" onclick="toggleTextSize()">
+                🔍 Make Text Bigger
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav style="text-align: center; margin: 25px 0 35px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center;">
+                <a href="index.html" style="display: inline-block; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: white; background: linear-gradient(135deg, #3A5A40, #2D5016); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); transition: all 0.3s ease; margin: 0 4px 8px 4px;">
+                    Back to Main Page
+                </a>
+                
+                <a href="if-youve-been-scammed-holiday.html" style="display: inline-block; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: white; background: linear-gradient(135deg, #B8405E, #9B3449); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); transition: all 0.3s ease; margin: 0 4px 8px 4px;">
+                    Been Scammed? Get Help
+                </a>
+                
+                <button onclick="window.print()" style="display: inline-block; padding: 10px 20px; border-radius: 6px; border: none; font-weight: 600; font-size: 0.95rem; color: white; background: linear-gradient(135deg, #D4A373, #B8935A); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); transition: all 0.3s ease; cursor: pointer; font-family: 'Source Sans 3', sans-serif; margin: 0 4px 8px 4px;">
+                    Print This Guide
+                </button>
+            </div>
+        </nav>
+
+        <section class="intro">
+            <h2>A Note from Richard</h2>
+            <p>I'm a cybersecurity professional with 20+ years of experience, but I'm <em>not</em> a parenting expert or child psychologist. What I <em>can</em> tell you about is the technical security side: the scams, the tricks, and the red flags.</p>
+            
+            <p style="margin-top: 20px;">The most important security tool you have isn't software - it's trust and communication with your kids. Everything here is meant to help you have better conversations, not to create fear or replace parenting judgment.</p>
+        </section>
+
+        <div class="story-card">
+            <p><strong>Full disclosure:</strong> My own kid got their gaming account compromised because they fell for a fake login page. Someone sent them a link to what looked like their game server's login page, they entered their username and password, and boom - account stolen. These things happen to smart kids in good families. The key is teaching them what to watch for and making sure they know they can come to you when something feels off.</p>
+        </div>
+
+        <!-- Gaming Safety Section -->
+        <h2 class="section-header">🎮 Gaming Platform Safety</h2>
+
+        <div class="tips-grid">
+            <div class="tip-card">
+                <span class="tip-icon">🎮</span>
+                <h3>Roblox, Minecraft, Fortnite: Common Scams</h3>
+                <p>Kids are targeted constantly with these scams:</p>
+                <ul>
+                    <li><strong>"Free Robux/V-Bucks generators"</strong> - These are ALWAYS scams. There is no legitimate way to get free currency.</li>
+                    <li><strong>Fake login pages</strong> - Scammers create sites that look like the real game login to steal passwords.</li>
+                    <li><strong>"Download this for free items"</strong> - These files contain malware or account stealers.</li>
+                    <li><strong>Gift card scams</strong> - "Give me your gift card code and I'll double it" - Nope, never happens.</li>
+                    <li><strong>Phishing in chat</strong> - Messages saying "Your account will be deleted" with links to fake sites.</li>
+                </ul>
+                <div class="tip-highlight">
+                    The golden rule: If someone promises free currency or items, it's a scam. Period.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">🔐</span>
+                <h3>Account Security Basics</h3>
+                <p>Set these up on gaming accounts:</p>
+                <ul>
+                    <li><strong>Enable two-factor authentication (2FA)</strong> - This is the single most important thing</li>
+                    <li><strong>Use a unique password</strong> - Not the same as their school or other accounts</li>
+                    <li><strong>Set up parental controls</strong> - All major platforms have these</li>
+                    <li><strong>Privacy settings:</strong> Who can message them, who can join their games</li>
+                    <li><strong>Monitor purchases</strong> - Require approval for any real-money transactions</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">💬</span>
+                <h3>In-Game Chat & Online Friendships</h3>
+                <p><strong>Here's the reality:</strong> Kids develop real friendships online. My son has a friend he's played games with for 8 years now. They've moved from just gaming together to texting <em>(regular phone texting)</em>, they know each other's real names, they've talked about school and life. This is normal in the digital age.</p>
+                
+                <p style="margin-top: 15px;"><strong>From a security perspective, is it ideal?</strong> Probably not. But it's realistic. The key is ongoing communication about these relationships.</p>
+                
+                <p style="margin-top: 15px;"><strong>What to watch for:</strong></p>
+                <ul>
+                    <li><strong>Voice chat is harder to monitor than text</strong> - just be aware</li>
+                    <li><strong>Talk about their friends:</strong> "What do you guys talk about? How old are they? Where do they go to school?" (General stuff, not interrogation)</li>
+                    <li><strong>Red flag phrases:</strong> "Don't tell your parents," asking for personal info beyond casual friendship, requesting photos</li>
+                    <li><strong>Age-inappropriate conversations:</strong> Sexual topics, drug use, extreme violence</li>
+                    <li><strong>Moving to chat apps isn't inherently bad</strong> - kids naturally move from in-game chat to Discord/Snapchat/texting as friendships develop. <a href="#chat-apps-section" style="color: var(--pine); font-weight: 600; text-decoration: underline;">See our chat apps guide below</a> to understand what they're using.</li>
+                </ul>
+                <div class="tip-highlight">
+                    Most gaming friends are genuinely other kids. The goal isn't to prevent online friendships - it's to keep communication open so you know who your kid is talking to and can spot if something feels off. <a href="#predatory-section" style="color: var(--pine); font-weight: 600; text-decoration: underline;">See warning signs of predatory behavior below.</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Teaching Good Judgment as GREEN Truth Box -->
+        <div class="truth-card" style="margin: 40px 0;">
+            <span class="truth-label">The Truth</span>
+            <h3>Teaching Good Judgment</h3>
+            <p>Rather than just rules, help kids understand WHY and develop their own instincts:</p>
+            <ul style="margin: 15px 0 15px 25px;">
+                <li><strong>Never share:</strong> Real name, address, school name, phone number, photos of themselves or their home</li>
+                <li><strong>Trust their gut:</strong> If someone makes them uncomfortable, they should leave and tell you - no questions asked</li>
+                <li><strong>Question everything free:</strong> "Why would they give this away for free? What do they really want?"</li>
+                <li><strong>No secrets from parents:</strong> If someone asks them to keep a secret from you, that's an immediate red flag</li>
+                <li><strong>The "would I do this in real life?" test:</strong> Would you give a stranger at the mall your home address? Your school name? Then don't do it online either</li>
+            </ul>
+            <div class="tip-highlight">
+                💡 The goal is teaching them to think critically, not just memorizing rules. Kids who understand WHY make better decisions when you're not around.
+            </div>
+        </div>
+
+        <!-- Social Media Section -->
+        <h2 class="section-header">📱 Social Media & Apps</h2>
+
+        <!-- Common Chat Apps Warning -->
+        <div class="warning-card" id="chat-apps-section" style="margin-bottom: 40px;">
+            <span class="warning-label">Apps to Be Aware Of</span>
+            <h3>Common Chat Apps Kids Use</h3>
+            <p>These aren't necessarily bad, but you should know what they are and understand the risks:</p>
+            <ul style="margin-top: 15px;">
+                <li><strong>Discord:</strong> Voice/text chat popular with gamers. Largely unmoderated, anyone can send DMs. Age 13+, but many younger kids use it.</li>
+                <li><strong>Snapchat:</strong> "Disappearing" messages create false sense of privacy. Age 13+. Content doesn't actually disappear - screenshots exist.</li>
+                <li><strong>TikTok:</strong> Short videos. Public by default. Kids can receive DMs from strangers. Age 13+.</li>
+                <li><strong>Instagram:</strong> Photo/video sharing. DMs from strangers possible. Age 13+. Explore privacy settings together.</li>
+                <li><strong>WhatsApp/Telegram:</strong> Encrypted messaging. Can't be monitored easily. Used globally. Age 16+ (WhatsApp), 13+ (Telegram).</li>
+                <li><strong>Roblox/Fortnite/Minecraft chat:</strong> In-game chat and friend systems. Easy for strangers to contact kids.</li>
+                <li><strong>Omegle (and similar):</strong> Random video chat with strangers. Extremely risky. Often used for inappropriate content. Avoid completely.</li>
+                <li><strong>"Vault" or "calculator" apps:</strong> Disguised apps that look like calculators but hide photos/messages. Red flag if you find these.</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>What to do:</strong> Have open conversations about which apps they're using and why. Check privacy settings together. Make it clear you're not trying to invade privacy, you're keeping them safe.</p>
+        </div>
+
+        <div class="tips-grid">
+            <div class="tip-card">
+                <span class="tip-icon">👤</span>
+                <h3>Privacy Settings Matter</h3>
+                <p>Walk through privacy settings together:</p>
+                <ul>
+                    <li><strong>Private accounts only</strong> for younger kids</li>
+                    <li><strong>Location services OFF</strong> - posts shouldn't show where they are</li>
+                    <li><strong>Approve follower requests</strong> before accepting</li>
+                    <li><strong>Limit who can message/comment</strong></li>
+                    <li><strong>Turn off "read receipts"</strong> so people don't know when they've seen messages</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">🤳</span>
+                <h3>What They Share Online</h3>
+                <p>Help them think before posting:</p>
+                <ul>
+                    <li><strong>The permanence test:</strong> "Would you be okay with your teacher/grandmother seeing this?"</li>
+                    <li><strong>Location reveals:</strong> School uniforms, street signs, house numbers in photos</li>
+                    <li><strong>Schedules:</strong> "At soccer practice every Tuesday 4-6pm" = vulnerability pattern</li>
+                    <li><strong>Family info:</strong> Parents' names, workplaces, when family is on vacation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- People Aren't Who They Say - Full Width Warning -->
+        <div class="warning-card" style="margin: 40px 0;">
+            <span class="warning-label">⚠️ Critical</span>
+            <h3>People Aren't Always Who They Say</h3>
+            <p>This is one of the most important lessons for kids to understand about online interactions:</p>
+            <ul style="margin-top: 15px;">
+                <li><strong>Profile pictures can be stolen</strong> - That "14-year-old girl" in the profile pic might actually be a 40-year-old man. Reverse image search exists, and scammers use it to find photos of real teens.</li>
+                <li><strong>Catfishing is extremely common</strong> - People create elaborate fake identities. They'll maintain them for months, building trust before making inappropriate requests.</li>
+                <li><strong>"Mutual friends" can be faked</strong> - Scammers friend-request lots of people to make their accounts look legitimate.</li>
+                <li><strong>Video chat doesn't guarantee safety</strong> - Though it's better than never seeing someone, people can still manipulate and groom via video. And deep fakes exist.</li>
+                <li><strong>Age, gender, location can all be lies</strong> - Your "13-year-old gaming buddy from California" could be anywhere, any age, any intent.</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>The bottom line:</strong> Online relationships can be real and meaningful, but verifying someone's identity is nearly impossible. That's why the focus should always be on behavior and boundaries, not on whether someone is "really" who they claim to be.</p>
+        </div>
+
+        <!-- Conversation Starters -->
+        <section class="key-takeaways">
+            <h2>💬 Having the Conversation</h2>
+            
+            <div class="takeaway-list">
+                <li><strong>Lead with trust, not fear:</strong> "I trust you to make good decisions, AND I want to help you recognize when something's off."</li>
+                <li><strong>Share your own experiences:</strong> "I almost fell for a scam once..." normalizes mistakes</li>
+                <li><strong>Ask questions:</strong> "Who are you playing with? How did you meet them? What do you talk about?"</li>
+                <li><strong>Make it low-stakes to report problems:</strong> "You won't be in trouble for telling me if something weird happened online."</li>
+                <li><strong>Regular check-ins:</strong> Not hovering, but staying involved in what they're doing</li>
+                <li><strong>Explain WHY:</strong> Not just "because I said so" - help them understand the actual risks</li>
+            </div>
+
+            <p style="margin-top: 30px; text-align: center; font-size: 1.1rem;">The goal isn't to make them paranoid. It's to give them the tools to recognize threats and know they can come to you.</p>
+        </section>
+
+        <!-- Expert Resources -->
+        <h2 class="section-header">📚 Resources from Actual Experts</h2>
+
+        <div class="story-card" style="margin-bottom: 30px;">
+            <p>Again, I'm a cybersecurity person, not a child development expert. For comprehensive guidance on digital parenting, online safety, and age-appropriate internet use, these organizations have way more expertise than I do:</p>
+        </div>
+
+        <div class="resources-grid">
+            <div class="resource-card">
+                <h3>🎓 Common Sense Media</h3>
+                <p>Age-based reviews and advice for apps, games, and media</p>
+                <p><a href="https://www.commonsensemedia.org" target="_blank">commonsensemedia.org</a></p>
+            </div>
+
+            <div class="resource-card">
+                <h3>🛡️ NetSmartz (by NCMEC)</h3>
+                <p>Age-appropriate safety resources and activities</p>
+                <p><a href="https://www.missingkids.org/netsmartz/home" target="_blank">netsmartz.org</a></p>
+            </div>
+
+            <div class="resource-card">
+                <h3>👨‍👩‍👧 ConnectSafely</h3>
+                <p>Parent guides for social media platforms and apps</p>
+                <p><a href="https://www.connectsafely.org" target="_blank">connectsafely.org</a></p>
+            </div>
+
+            <div class="resource-card">
+                <h3>🕵️ FBI Parent Guide</h3>
+                <p>Specific advice on online predators and threats</p>
+                <p><a href="https://www.fbi.gov/how-we-can-help-you/safety-resources/online-safety" target="_blank">fbi.gov/online-safety</a></p>
+            </div>
+
+            <div class="resource-card">
+                <h3>🚨 Thorn</h3>
+                <p>Child sexual abuse prevention resources</p>
+                <p><a href="https://www.thorn.org" target="_blank">thorn.org</a></p>
+            </div>
+
+            <div class="resource-card">
+                <h3>💬 Questions?</h3>
+                <p>Need security-specific advice?</p>
+                <p><a href="index.html#contact">Contact Richard</a></p>
+            </div>
+        </div>
+
+        <!-- Predatory Behavior Warning Section - BEFORE Bottom Line -->
+        <div class="warning-card" id="predatory-section" style="margin-top: 60px;">
+            <span class="warning-label">⚠️ Important - Read This</span>
+            <h3>If You Suspect Predatory Behavior - Contact FBI First</h3>
+            <p><strong>Here's the reality:</strong> Most local police departments aren't equipped to handle online child exploitation cases. They often lack the technical resources, jurisdiction (if the predator is in another state/country), and specialized training needed.</p>
+            
+            <p style="margin-top: 20px;"><strong>The FBI and NCMEC (National Center for Missing & Exploited Children) have dedicated teams and resources for these cases.</strong> Contact them FIRST:</p>
+            
+            <ol>
+                <li><strong>FBI Internet Crime Complaint Center (IC3):</strong> <a href="https://ic3.gov" target="_blank" style="color: var(--cranberry); font-weight: 600;">ic3.gov</a></li>
+                <li><strong>NCMEC CyberTipline:</strong> <a href="https://report.cybertip.org" target="_blank" style="color: var(--cranberry); font-weight: 600;">report.cybertip.org</a> (This is where all reports get centralized)</li>
+                <li><strong>Then contact your local police</strong> to file a report for documentation purposes</li>
+            </ol>
+
+            <p style="margin-top: 20px;"><strong>Trust your parental radar.</strong> If something feels off, it probably is. You won't get in trouble for reporting something that turns out to be nothing. But you could prevent something serious by speaking up. When in doubt, report it - it can't hurt, and it might help.</p>
+
+            <p style="margin-top: 15px;"><strong>Don't wait. Don't second-guess yourself.</strong> Let the professionals determine if it's serious.</p>
+
+            <p style="margin-top: 15px;"><strong>Red flags that warrant immediate reporting:</strong></p>
+            <ul style="margin-top: 10px;">
+                <li>Adult asking child to keep secrets from parents</li>
+                <li>Requests for photos or video, especially private/sexual</li>
+                <li>Sexual conversations with a minor</li>
+                <li>Attempts to move conversation to private platforms combined with secrecy</li>
+                <li>Requests to meet in person</li>
+                <li>Sending sexual images/videos to a child</li>
+                <li>"Grooming" behavior - excessive gifts, attention, building trust before asking for inappropriate things</li>
+                <li><strong>Or just... your gut telling you something isn't right</strong></li>
+            </ul>
+
+            <p style="margin-top: 20px;"><strong>What to do immediately:</strong></p>
+            <ol style="margin-top: 10px;">
+                <li>Don't delete anything - preserve all evidence (screenshots, messages, usernames)</li>
+                <li>Stop your child from communicating with the person</li>
+                <li>File reports with FBI IC3 and NCMEC CyberTipline</li>
+                <li>Then contact local police</li>
+                <li>Consider getting your child professional support if needed</li>
+            </ol>
+        </div>
+
+        <!-- Bottom Line for Parents -->
+        <div class="warning-card" style="margin-top: 40px;">
+            <h3>Bottom Line for Parents & Grandparents</h3>
+            <p><strong>You don't need to understand every game or platform.</strong> What you need is:</p>
+            <ol>
+                <li>Open communication where kids feel safe reporting problems</li>
+                <li>Basic awareness of what apps they're using</li>
+                <li>Teaching them to trust their instincts when something feels wrong</li>
+                <li>Knowing when and how to escalate if you suspect predatory behavior (FBI/NCMEC first, then local police)</li>
+            </ol>
+            <p style="margin-top: 20px;"><strong>Most importantly:</strong> Your involvement and interest in their online life is the best protection they have. Not monitoring software, not fear tactics - just being present and approachable.</p>
+        </div>
+
+        <footer>
+            <p><a href="index.html" style="color: var(--evergreen); text-decoration: none; font-weight: 600;">← Return to Main Page</a></p>
+            <p style="margin-top: 30px;">© 2025 Kitchen Table Security</p>
+            <p class="footer-tagline">Keeping families safer, one conversation at a time.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Text Size Toggle Function
+        function toggleTextSize() {
+            const body = document.body;
+            const button = document.getElementById('textSizeToggle');
+            
+            if (body.classList.contains('large-text')) {
+                body.classList.remove('large-text');
+                button.textContent = '🔍 Make Text Bigger';
+                localStorage.setItem('textSize', 'normal');
+            } else {
+                body.classList.add('large-text');
+                button.textContent = '🔍 Make Text Normal';
+                localStorage.setItem('textSize', 'large');
+            }
+        }
+
+        // Remember user's text size preference
+        window.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('textSize') === 'large') {
+                document.body.classList.add('large-text');
+                document.getElementById('textSizeToggle').textContent = '🔍 Make Text Normal';
+            }
+        });
+    </script>
+</body>
+</html>

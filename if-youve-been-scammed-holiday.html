@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If You've Been Scammed - What to Do Right Now | Kitchen Table Security</title>
+    <meta name="description" content="Been scammed? Don't panic. Here are the exact steps to take right now to protect yourself and minimize damage. Practical help when you need it most.">
+    
+    <meta property="og:title" content="If You've Been Scammed - What to Do Right Now">
+    <meta property="og:description" content="Step-by-step help for what to do immediately after a scam. Don't panic - take action.">
+    
+    <link rel="canonical" href="https://kitchentablesecurity.com/if-youve-been-scammed.html">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --evergreen: #2D5016;
+            --cranberry: #B8405E;
+            --gold: #D4A373;
+            --pine: #3A5A40;
+            --warm-white: #FFFCF7;
+            --text-dark: #2C2416;
+            --shadow: rgba(45, 80, 22, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Large text mode */
+        body.large-text {
+            font-size: 20px;
+        }
+
+        body.large-text .intro p,
+        body.large-text .truth-card p,
+        body.large-text .myth-card p,
+        body.large-text .tip-card p {
+            font-size: 1.25rem;
+        }
+
+        body.large-text .tip-card h3 {
+            font-size: 1.75rem;
+        }
+
+        body.large-text .takeaway-list li {
+            font-size: 1.25rem;
+        }
+
+        /* Decorative holiday background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(184, 64, 94, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(58, 90, 64, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .site-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--cranberry);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--evergreen);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--pine);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--cranberry);
+        }
+
+        .holiday-ornament {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--cranberry), #9B3449);
+            border-radius: 50%;
+            position: relative;
+            margin: 20px 10px;
+            animation: sway 3s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(184, 64, 94, 0.3);
+        }
+
+        .holiday-ornament::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .holiday-ornament::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 12px;
+            background: var(--evergreen);
+        }
+
+        .holiday-ornament:nth-child(2) {
+            animation-delay: 0.5s;
+            background: linear-gradient(135deg, var(--gold), #B8935A);
+        }
+
+        .holiday-ornament:nth-child(3) {
+            animation-delay: 1s;
+            background: linear-gradient(135deg, var(--evergreen), #234012);
+        }
+
+        /* Text Size Toggle Button */
+        .text-size-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .text-size-btn {
+            background: var(--evergreen);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans 3', sans-serif;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+        }
+
+        .text-size-btn:hover {
+            background: var(--pine);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 80, 22, 0.3);
+        }
+
+        /* Intro Section */
+        .intro {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 8px 30px var(--shadow);
+            border: 3px solid var(--cranberry);
+            position: relative;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .intro h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            color: var(--cranberry);
+            margin-bottom: 20px;
+        }
+
+        .intro p {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: var(--evergreen);
+            text-align: center;
+            margin: 80px 0 50px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--cranberry);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Calm Box */
+        .calm-card {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F4 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            border-left: 6px solid var(--evergreen);
+            box-shadow: 0 6px 25px rgba(45, 80, 22, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calm-card::before {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(45, 80, 22, 0.1);
+            font-weight: bold;
+        }
+
+        .truth-label {
+            display: inline-block;
+            background: var(--evergreen);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .calm-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .calm-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        /* Scenario Cards - Holiday Tips Grid Style */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .tip-card {
+            background: var(--warm-white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 6px 25px var(--shadow);
+            border-top: 5px solid var(--pine);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .tip-card:nth-child(1) { animation-delay: 0.1s; }
+        .tip-card:nth-child(2) { animation-delay: 0.2s; }
+        .tip-card:nth-child(3) { animation-delay: 0.3s; }
+        .tip-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(45, 80, 22, 0.2);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6rem;
+            color: var(--evergreen);
+            margin-bottom: 15px;
+        }
+
+        .tip-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .tip-card ol {
+            margin: 15px 0 15px 25px;
+        }
+
+        .tip-card li {
+            font-size: 1.05rem;
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        .tip-highlight {
+            background: rgba(212, 163, 115, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 3px solid var(--gold);
+            font-weight: 600;
+        }
+
+        /* Key Takeaways - Contact Section */
+        .key-takeaways {
+            background: linear-gradient(135deg, var(--evergreen), var(--pine));
+            color: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 10px 40px rgba(45, 80, 22, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .key-takeaways h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .takeaway-list {
+            list-style: none;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .takeaway-list li {
+            font-size: 1.15rem;
+            padding: 15px 0 15px 50px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .takeaway-list li::before {
+            content: '📞';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        .takeaway-list a {
+            color: white;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* Contact Cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .contact-card h3 {
+            color: var(--pine);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .contact-card a {
+            color: var(--pine);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--pine);
+        }
+
+        .contact-card a:hover {
+            color: var(--cranberry);
+            border-color: var(--cranberry);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+            border-top: 2px solid var(--gold);
+        }
+
+        footer p {
+            font-size: 1.05rem;
+            color: var(--pine);
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--cranberry);
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2.5rem;
+            }
+
+            .intro, .key-takeaways {
+                padding: 30px;
+            }
+
+            .calm-card {
+                padding: 30px;
+            }
+
+            .section-header {
+                font-size: 2rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile-friendly buttons */
+            .text-size-btn {
+                width: 100%;
+                max-width: 100%;
+                font-size: 1.1rem;
+                padding: 14px 20px;
+            }
+
+            nav > div {
+                flex-direction: column;
+            }
+
+            nav a, nav button {
+                width: 100%;
+                margin: 0 0 10px 0 !important;
+                padding: 14px 20px !important;
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Back to Main Page</a>
+            <h1 class="site-title">If You've Been Scammed</h1>
+            <p class="tagline">Take a Deep Breath - Here's What to Do Right Now</p>
+            <div>
+                <span class="holiday-ornament"></span>
+                <span class="holiday-ornament"></span>
+                <span class="holiday-ornament"></span>
+            </div>
+        </header>
+
+        <!-- Text Size Toggle Button -->
+        <div class="text-size-toggle">
+            <button id="textSizeToggle" class="text-size-btn" onclick="toggleTextSize()">
+                🔍 Make Text Bigger
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav style="text-align: center; margin: 25px 0 35px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center;">
+                <a href="index.html" style="display: inline-block; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: white; background: linear-gradient(135deg, #3A5A40, #2D5016); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); transition: all 0.3s ease; margin: 0 4px 8px 4px;">
+                    Back to Main Page
+                </a>
+                
+                <a href="keeping-kids-safe-holiday.html" style="display: inline-block; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; color: white; background: linear-gradient(135deg, #3A5A40, #2D5016); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); transition: all 0.3s ease; margin: 0 4px 8px 4px;">
+                    Keeping Kids Safe Online
+                </a>
+                
+                <button onclick="window.print()" style="display: inline-block; padding: 10px 20px; border-radius: 6px; border: none; font-weight: 600; font-size: 0.95rem; color: white; background: linear-gradient(135deg, #D4A373, #B8935A); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); transition: all 0.3s ease; cursor: pointer; font-family: 'Source Sans 3', sans-serif; margin: 0 4px 8px 4px;">
+                    Print This Guide
+                </button>
+            </div>
+        </nav>
+
+        <section class="intro">
+            <h2>⚠️ Do These First - Right Now</h2>
+            <p><strong>Don't wait. Don't read the whole page first. Do these immediately:</strong></p>
+            
+            <p style="margin-top: 20px;"><strong>1. If the scammer is still on the phone:</strong> HANG UP. Don't say goodbye, don't argue, just hang up.</p>
+            
+            <p style="margin-top: 15px;"><strong>2. If you gave them remote access to your computer:</strong> Turn off your computer RIGHT NOW. Hold the power button until it shuts down. Unplug it from the internet.</p>
+            
+            <p style="margin-top: 15px;"><strong>3. If you sent money, gift cards, or gave bank info:</strong> Call your bank's fraud department immediately. The number is on the back of your card. Tell them you were scammed.</p>
+            
+            <p style="margin-top: 15px;"><strong>4. If you're feeling overwhelmed:</strong> Call a trusted friend or family member. You don't have to handle this alone.</p>
+        </section>
+
+        <!-- Reassurance -->
+        <div class="calm-card">
+            <span class="truth-label">You're Not Alone</span>
+            <h3>And You're Not Stupid</h3>
+            <p>Scammers are professionals who do this full-time. They use psychological manipulation that works on smart people every day. Even cybersecurity experts fall for scams sometimes.</p>
+            <p style="margin-top: 15px;"><strong>Taking action quickly is what matters now.</strong> You found this page, which means you're already doing the right thing.</p>
+        </div>
+
+        <!-- What Happened Scenarios -->
+        <h2 class="section-header">What Happened? Choose Your Situation</h2>
+
+        <div class="tips-grid">
+            <div class="tip-card">
+                <span class="tip-icon">💻</span>
+                <h3>I Gave Someone Remote Access to My Computer</h3>
+                <p>This is serious but fixable. Here's what to do:</p>
+                <ol>
+                    <li><strong>Turn off your computer</strong> and disconnect from internet (unplug ethernet or turn off WiFi)</li>
+                    <li><strong>Do NOT turn it back on yet</strong></li>
+                    <li><strong>From a different device</strong> (phone, tablet, friend's computer):
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Change all your important passwords</li>
+                            <li>Check your bank accounts</li>
+                            <li>Enable two-factor authentication</li>
+                        </ul>
+                    </li>
+                    <li><strong>Take your computer to a trusted local repair shop.</strong> Tell them someone had remote access. They'll likely need to reinstall Windows/macOS.</li>
+                    <li><strong>File a police report</strong> for documentation</li>
+                </ol>
+                <div class="tip-highlight">
+                    Don't feel bad about taking it to a professional. This is what they're for. Expect to pay $100-200 for proper cleanup.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">💳</span>
+                <h3>I Sent Money, Gift Cards, or Gave Banking Info</h3>
+                <p><strong>Time is critical. Act fast:</strong></p>
+                <ol>
+                    <li><strong>Call your bank RIGHT NOW</strong> - Number on back of your card</li>
+                    <li><strong>If you sent gift cards:</strong> Call the company (Apple, Amazon, Google) with the card numbers</li>
+                    <li><strong>If you wired money:</strong> Contact the wire transfer company immediately</li>
+                    <li><strong>File a police report</strong> - even if they say they can't help</li>
+                    <li><strong>Report to FTC:</strong> <a href="https://reportfraud.ftc.gov" style="color: var(--pine); font-weight: 600; text-decoration: underline;">ReportFraud.ftc.gov</a></li>
+                    <li><strong>Check your credit report</strong> free at <a href="https://www.annualcreditreport.com" style="color: var(--pine); font-weight: 600; text-decoration: underline;">AnnualCreditReport.com</a></li>
+                    <li><strong>Consider a credit freeze:</strong> <a href="https://www.consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts" style="color: var(--pine); font-weight: 600; text-decoration: underline;">FTC credit freeze guide</a></li>
+                </ol>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-icon">🔑</span>
+                <h3>I Gave Them My Passwords or Personal Information</h3>
+                <p>Passwords can be changed. Here's your action plan:</p>
+                <ol>
+                    <li><strong>Change ALL your passwords</strong> - start with:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Email (most important!)</li>
+                            <li>Bank and credit cards</li>
+                            <li>Shopping sites</li>
+                            <li>Social media</li>
+                        </ul>
+                    </li>
+                    <li><strong>Enable two-factor authentication</strong> everywhere</li>
+                    <li><strong>Check your email settings</strong> (they may have set it to forward your emails to themselves):
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li><strong>Gmail:</strong> Click the gear icon → "See all settings" → "Forwarding and POP/IMAP" tab → Make sure nothing is listed under forwarding</li>
+                            <li><strong>Outlook/Hotmail:</strong> Click gear icon → "View all Outlook settings" → "Mail" → "Forwarding" → Make sure it's turned off</li>
+                            <li><strong>Yahoo:</strong> Click gear icon → "More Settings" → "Mailboxes" → Check forwarding is off</li>
+                            <li><strong>Not sure?</strong> Call a trusted family member or friend to help you check, or take it to your local library - they often have tech help</li>
+                        </ul>
+                    </li>
+                    <li><strong>Monitor accounts closely</strong> for 3-6 months</li>
+                    <li><strong>If you gave your Social Security number:</strong> File at <a href="https://identitytheft.gov" style="color: var(--pine); font-weight: 600; text-decoration: underline;">IdentityTheft.gov</a></li>
+                </ol>
+            </div>
+
+        </div>
+
+        <div style="max-width: 100%; margin: 30px 0;">
+            <div class="tip-card">
+                <span class="tip-icon">❓</span>
+                <h3>I'm Not Sure What Happened</h3>
+                <p>When in doubt, assume the worst and protect everything:</p>
+                <ol>
+                    <li><strong>Change your important passwords</strong></li>
+                    <li><strong>Check bank and credit card statements</strong></li>
+                    <li><strong>Enable two-factor authentication</strong></li>
+                    <li><strong>Watch for follow-up scams</strong> - scammers often try again</li>
+                    <li><strong>Don't pay "recovery" services</strong> - these are often scams too</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Important Contacts -->
+        <section class="key-takeaways">
+            <h2>📞 Important Numbers & Resources</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>🏦 Your Bank/Credit Card</h3>
+                    <p>Call the fraud department immediately. Number is usually on the back of your card.</p>
+                    <p style="margin-top: 10px;"><strong>Available 24/7</strong></p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>🚨 Local Police</h3>
+                    <p>File a report for documentation. Use non-emergency number, not 911.</p>
+                    <p style="margin-top: 10px;">Look up: "[Your city] police non-emergency"</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📋 Federal Trade Commission</h3>
+                    <p>Report the scam officially:</p>
+                    <p style="margin-top: 10px;"><a href="https://reportfraud.ftc.gov" target="_blank">ReportFraud.ftc.gov</a></p>
+                    <p style="margin-top: 10px;"><a href="https://identitytheft.gov" target="_blank">IdentityTheft.gov</a> (for identity theft)</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>💻 FBI Internet Crime</h3>
+                    <p>For larger scams or organized crime:</p>
+                    <p style="margin-top: 10px;"><a href="https://ic3.gov" target="_blank">IC3.gov</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>🔒 Credit Freeze</h3>
+                    <p>Freeze your credit for free:</p>
+                    <p style="margin-top: 10px;">
+                        <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank">Equifax</a><br>
+                        <a href="https://www.experian.com/freeze/center.html" target="_blank">Experian</a><br>
+                        <a href="https://www.transunion.com/credit-freeze" target="_blank">TransUnion</a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📧 Contact Richard</h3>
+                    <p>Have questions? Need clarification?</p>
+                    <p style="margin-top: 15px;"><a href="index.html#contact">Get in Touch</a></p>
+                </div>
+            </div>
+
+            <ul class="takeaway-list" style="margin-top: 50px;">
+                <li><strong>Write these down and keep handy:</strong></li>
+                <li>My bank's fraud line: _____________________</li>
+                <li>My credit card fraud number: _____________________</li>
+                <li>Local police non-emergency: _____________________</li>
+                <li>Trusted tech person/repair shop: _____________________</li>
+                <li>Trusted family member to call: _____________________</li>
+            </ul>
+        </section>
+
+        <!-- Final Reassurance -->
+        <div class="calm-card">
+            <span class="truth-label">Moving Forward</span>
+            <h3>You're Going to Be Okay</h3>
+            <p>You've taken the right steps by finding this information and taking action. Most people recover from scams without lasting damage if they act quickly - which you're doing.</p>
+            <p style="margin-top: 15px;"><strong>Learn from this, but don't beat yourself up.</strong> Scammers are constantly evolving their tactics. What matters is that you're more aware now.</p>
+            <p style="margin-top: 15px;">If you need to talk through what happened or have questions, don't hesitate to reach out.</p>
+        </div>
+
+        <footer>
+            <p><a href="index.html" style="color: var(--evergreen); text-decoration: none; font-weight: 600;">← Return to Main Page</a></p>
+            <p style="margin-top: 30px;">© 2025 Kitchen Table Security</p>
+            <p class="footer-tagline">You're going to be okay.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Text Size Toggle Function
+        function toggleTextSize() {
+            const body = document.body;
+            const button = document.getElementById('textSizeToggle');
+            
+            if (body.classList.contains('large-text')) {
+                body.classList.remove('large-text');
+                button.textContent = '🔍 Make Text Bigger';
+                localStorage.setItem('textSize', 'normal');
+            } else {
+                body.classList.add('large-text');
+                button.textContent = '🔍 Make Text Normal';
+                localStorage.setItem('textSize', 'large');
+            }
+        }
+
+        // Remember user's text size preference
+        window.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('textSize') === 'large') {
+                document.body.classList.add('large-text');
+                document.getElementById('textSizeToggle').textContent = '🔍 Make Text Normal';
+            }
+        });
+    </script>
+</body>
+</html>
